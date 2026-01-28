@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine's Day</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial;
+        text-align: center;
+    }
+
+    #firstpage {
+        background: pink;
+        height: 100vh;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    #yesBtn {
+        background: lightgreen;
+    }
+
+    #noBtn {
+        background: lightcoral;
+    }
+
+    #secondpage {
+        display: none;
+        background: lavender;
+        height: 100vh;
+        text-align: center;
+        padding-top: 50px;
+    }
+    .content {
+display: flex;
+flex-direction: row; /* forces side-by-side */
+justify-content: center;
+align-items: center;
+gap: 40px;
+padding: 20px;
+flex-wrap: nowrap; /* prevents stacking */
+}
+
+
+.letter {
+width: 300px;
+text-align: left;
+font-size: 14px;
+line-height: 1.6;
+background: white;
+padding: 20px;
+border-radius: 12px;
+}
+
+
+#valVideo {
+width: 250px;
+height: 500px;
+border-radius: 12px;
+
+</style>
+</head>
+<body>
+
+<div id="firstpage">
+    <h1 style="font-size: 80px;">Monish Mathivanan<br>Will You Be My Valentine?</h1>
+    <button id="noBtn">No</button>
+    <button id="yesBtn">Yes</button>
+    <br><br>
+    <img src="beating-heart.gif" width="400">
+</div>
+
+<div id="secondpage">
+     <h1 style="font-size: 80px;">Yay! I knew you would say yes :)<br>Happy Valentine's Day!</h1>
+    <div class="content">
+<div class="letter">
+I’m gonna try to make this letter as uncorny as I can.<br>
+I wanna start off by saying that you’re an annoying ass bitch, and a lot of the time you make me really hate you,<br>
+but in reality, I don’t hate you at all. Even when we fight, all I can think about is when we’ll be okay again,<br>
+because not being able to talk to you is way worse than putting my ego aside.<br>
+I remember once when I was mad at you, I wouldn’t pick up your calls or answer your messages and ended up falling asleep.<br>
+Out of nowhere, I woke up at like 4:30 in the morning and during that time, I had never woken up randomly in the middle of the night like that.
+</div>
+
+
+<video id="valVideo" width="250" height="500" controls>
+<source src="VDvidd.mp4" type="video/mp4">
+</video>
+
+
+<div class="letter">
+I kid you not, the second I woke up, I got a message from you saying that you missed me.<br>
+Ever since then, I’ve always felt a little more connected to you as cringy, corny, and DUMB as that shit sounds.<br>
+I know our relationship has been a bit rocky these past few months, but I’m glad that, through everything, we somehow made it work.<br>
+So even though most of the time you irritate the shit out of me and sometimes make me so mad that I don’t even know why I’m with you,<br>
+I’ll always appreciate you and hold so much love for you.<br><br>
+Happy Valentine’s Day, Monish ❤️
+</div>
+
+
+</div>
+
+
+</div>
+
+<script>
+let yesSize = 16;
+let noMessages = [
+    "No",
+    "Are you sure?",
+    "Are you Realllllllllyyyyyyy sure",
+    "But we literally kissed",
+    "Don't be like this",
+    "whyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "You don't have a choice bitch"
+];
+let noIndex = 0;
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+noBtn.addEventListener("click", function() {
+    yesSize += 70;
+    yesBtn.style.fontSize = yesSize + "px";
+
+    if (noIndex < noMessages.length - 1) {
+        noIndex++;
+    }
+    noBtn.textContent = noMessages[noIndex];
+});
+
+yesBtn.addEventListener("click", function() {
+    document.getElementById("firstpage").style.display = "none";
+    document.getElementById("secondpage").style.display = "block";
+    document.getElementById("valVideo").play();
+});
+</script>
+
+</body>
+</html>
